@@ -286,7 +286,9 @@
 }
 @media screen and (min-width:900px) {
   .reading-scrolled #fontControls { display:none; }
-  .reading-scrolled #toolbarPrimary { padding-block:.2rem; }
+  }
+@media screen {
+  .reading-scrolled #toolbarPrimary { display:none; }
 }
 </style>
 </head>
@@ -1160,7 +1162,7 @@ match /Exam-English-3800/{learnerId}/attempts/{attemptId} {
   function updateFontBar() {
     const root=document.documentElement;
     const compact=root.classList.contains('reading-scrolled');
-    if (window.scrollY>64 && !compact) root.classList.add('reading-scrolled');
+    if (!compact && window.scrollY > Math.max(64, primary.offsetHeight + 8)) root.classList.add('reading-scrolled');
     else if (window.scrollY<=2 && compact) root.classList.remove('reading-scrolled');
   }
   // Keep both the initial render and restored reading positions in sync.
