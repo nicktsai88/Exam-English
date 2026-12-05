@@ -280,7 +280,15 @@
       .analysis-card.correct,.analysis-card.wrong { -webkit-print-color-adjust:exact; print-color-adjust:exact; }
       dialog { display:none!important; }
     }
-  .mode-quiz .question-card:not(.answered) .eng-analysis{display:none}.eng-analysis{padding:1rem}.teaching{background:#FFFFBB;padding:1rem;border-radius:12px;margin:12px 0}.original img{display:block;max-width:100%;height:auto}.audio-source{margin:10px 0}.eng-analysis p{line-height:1.75}.image-stage img{height:auto}.number-grid .nav-number{font-size:.8rem}.audio-source audio{max-width:100%;vertical-align:middle}.audio-source p{margin:.3em 0}.key-note{border-left:4px solid #905eab;padding:.7rem 1rem;background:#f4ecfc}.original button{margin:.4em 1em}.original .image-stage{max-width:100%;margin:.5rem 0}.original img{max-width:100%;height:auto}</style>
+  .mode-quiz .question-card:not(.answered) .eng-analysis{display:none}.eng-analysis{padding:1rem}.teaching{background:#FFFFBB;padding:1rem;border-radius:12px;margin:12px 0}.original img{display:block;max-width:100%;height:auto}.audio-source{margin:10px 0}.eng-analysis p{line-height:1.75}.image-stage img{height:auto}.number-grid .nav-number{font-size:.8rem}.audio-source audio{max-width:100%;vertical-align:middle}.audio-source p{margin:.3em 0}.key-note{border-left:4px solid #905eab;padding:.7rem 1rem;background:#f4ecfc}.original button{margin:.4em 1em}.original .image-stage{max-width:100%;margin:.5rem 0}.original img{max-width:100%;height:auto}/* The mobile font controls leave the viewport with the top of the document. */
+@media screen and (max-width:899px) {
+  .mobile-font-dock:not([hidden]) { position:static; }
+}
+@media screen and (min-width:900px) {
+  .reading-scrolled #fontControls { display:none; }
+  .reading-scrolled #toolbarPrimary { padding-block:.2rem; }
+}
+</style>
 </head>
 <body class="mode-study">
   <script>
@@ -1142,14 +1150,24 @@ match /Exam-English-3800/{learnerId}/attempts/{attemptId} {
   switchUnit(initialUnit,true);setMode(settings.mode,false);
   const toolbar=$('.top-toolbar'),fontControls=$('#fontControls'),fontDock=$('#mobileFontDock'),primary=$('#toolbarPrimary');
   const smallScreen=matchMedia('(max-width:899px)');
-  const updateToolbarOffset=()=>document.documentElement.style.setProperty('--toolbar-offset',`${Math.ceil((smallScreen.matches?fontDock:toolbar).getBoundingClientRect().height)}px`);
+  const updateToolbarOffset=()=>document.documentElement.style.setProperty('--toolbar-offset',`${Math.ceil(smallScreen.matches?0:toolbar.getBoundingClientRect().height)}px`);
   const moveFontControls=()=>{
     if(smallScreen.matches){fontDock.hidden=false;if(fontControls.parentElement!==fontDock)fontDock.append(fontControls);}
     else {if(fontControls.parentElement!==primary)primary.insertBefore(fontControls,primary.querySelector('.toolbar-spacer'));fontDock.hidden=true;}
     updateToolbarOffset();
   };
   if('ResizeObserver' in window){const toolbarObserver=new ResizeObserver(updateToolbarOffset);toolbarObserver.observe(toolbar);toolbarObserver.observe(fontDock);}
+  function updateFontBar() {
+    const root=document.documentElement;
+    const compact=root.classList.contains('reading-scrolled');
+    if (window.scrollY>64 && !compact) root.classList.add('reading-scrolled');
+    else if (window.scrollY<=2 && compact) root.classList.remove('reading-scrolled');
+  }
+  // Keep both the initial render and restored reading positions in sync.
+  window.addEventListener('scroll',updateFontBar,{passive:true});
+  window.addEventListener('pageshow',updateFontBar);
   smallScreen.addEventListener('change',moveFontControls);moveFontControls();
+  updateFontBar();
   requestAnimationFrame(()=>{if(settings.scrollY>0)scrollTo(0,settings.scrollY);});
 })();
 
