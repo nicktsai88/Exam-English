@@ -313,10 +313,10 @@ html {overflow-anchor:none}
 @media print { body.mode-quiz .question-card:not(.answered) .eng-analysis {display:none!important} }
 
 .question-card .image-stage[data-stage] {overflow-x:auto;overscroll-behavior-x:contain}
-.question-card .image-stage[data-stage] img {width:var(--printed-question-width);max-width:none;height:auto}
+.question-card .image-stage[data-stage] img {width:calc(var(--printed-question-width) * 1.15);max-width:none;height:auto}
 
 .question-card .image-stage[data-solution] {overflow-x:auto;overscroll-behavior-x:contain}
-.question-card .image-stage[data-solution] img {width:var(--printed-solution-width);max-width:none;height:auto}
+.question-card .image-stage[data-solution] img {width:calc(var(--printed-solution-width) * 1.15);max-width:none;height:auto}
 </style>
 </head>
 <body class="mode-study">
